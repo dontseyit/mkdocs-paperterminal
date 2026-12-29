@@ -1,0 +1,59 @@
+{% set paperterminal = config.extra.paperterminal %}
+<section class="home-intro">
+  <p class="eyebrow">{{ paperterminal.tagline|e }}</p>
+  <h1>{{ config.site_name|e }}</h1>
+  {% if config.site_description %}<p class="home-description">{{ config.site_description|e }}</p>{% endif %}
+</section>
+
+{% if paperterminal.audiences %}
+  <section class="audience-paths" aria-labelledby="paths-title">
+    <div class="section-heading">
+      <p class="eyebrow">CHOOSE YOUR PATH</p>
+      <h2 id="paths-title">What are you here to do?</h2>
+    </div>
+    <div class="path-grid">
+    {% for audience in paperterminal.audiences %}
+      <article class="path-card">
+        <p class="path-index">0{{ loop.index }}</p>
+        <h3>{{ audience.name|e }}</h3>
+        {% if audience.description %}<p>{{ audience.description|e }}</p>{% endif %}
+        <ul>
+        {% for item in audience.links %}
+          <li><a href="{{ item.target.url|url }}">
+            <span>{{ item.label|default(item.target.title, true)|e }}</span>
+            <span aria-hidden="true">→</span>
+          </a></li>
+        {% endfor %}
+        </ul>
+      </article>
+    {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+<section class="browse-paths" aria-labelledby="browse-title">
+  <div class="section-heading">
+    <p class="eyebrow">BROWSE THE FIELD GUIDE</p>
+    <h2 id="browse-title">All documentation</h2>
+  </div>
+  <div class="browse-grid">
+  {% for item in nav.items %}
+    {% if item.is_section %}
+      <section class="browse-group">
+        <h3>{{ item.title|e }}</h3>
+        <ul>
+        {% for child in item.children %}
+          {% if child.is_page %}
+            <li><a href="{{ child.url|url }}">{{ child.title|e }}</a></li>
+          {% elif child.is_section %}
+            {% for nested in child.children if nested.is_page %}
+              <li><a href="{{ nested.url|url }}">{{ nested.title|e }}</a></li>
+            {% endfor %}
+          {% endif %}
+        {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  {% endfor %}
+  </div>
+</section>

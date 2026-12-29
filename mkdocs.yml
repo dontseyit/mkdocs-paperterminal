@@ -1,0 +1,45 @@
+site_name: Paper Terminal
+site_description: A shared MkDocs theme for maker projects and technical documentation.
+site_url: https://example.invalid/paperterminal/
+docs_dir: docs
+site_dir: site
+use_directory_urls: false
+
+theme:
+  name: paperterminal
+
+plugins:
+  - search
+  - paperterminal:
+      brand: Paper Terminal
+      mark: pt/
+      tagline: THEME DOCUMENTATION
+      palette:
+        accent: "#286D7F"
+      default_scheme: system
+      audiences:
+        - name: Use the theme
+          description: Install Paper Terminal and configure a project site.
+          links:
+            - label: Get started
+              page: tutorials/get-started.md
+            - label: Configure the palette
+              page: how-to/configure-palette.md
+        - name: Contribute
+          description: Understand the package and improve its shared components.
+          links:
+            - label: Theme architecture
+              page: explanation/theme-architecture.md
+            - label: Configuration reference
+              page: reference/configuration.md
+
+nav:
+  - Overview: README.md
+  - Tutorials:
+      - tutorials/get-started.md
+  - How-to guides:
+      - how-to/configure-palette.md
+  - Reference:
+      - reference/configuration.md
+  - Explanation:
+      - explanation/theme-architecture.md

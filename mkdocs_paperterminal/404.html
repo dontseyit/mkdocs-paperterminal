@@ -1,0 +1,9 @@
+{% extends "main.html" %}
+{% block content %}
+<section class="not-found">
+  <p class="eyebrow">404 · PAGE NOT FOUND</p>
+  <h1>This page is not here.</h1>
+  <p>Check the address or return to the documentation home page.</p>
+  <a class="primary-link" href="{{ nav.homepage.url|url }}">Go to documentation home →</a>
+</section>
+{% endblock %}

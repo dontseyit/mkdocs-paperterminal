@@ -1,0 +1,45 @@
+site_name: Field Notes
+site_description: Documentation for practical devices, firmware, and the people who build them.
+site_url: http://127.0.0.1:8000/
+docs_dir: docs
+site_dir: out
+use_directory_urls: false
+
+theme:
+  name: paperterminal
+
+plugins:
+  - search
+  - paperterminal:
+      brand: Field Notes
+      mark: fn/
+      tagline: MAKER PROJECTS
+      palette:
+        accent: "#286D7F"
+      default_scheme: system
+      audiences:
+        - name: Device users
+          description: Set up the hardware, use its features, and solve common problems.
+          links:
+            - label: Your first hour
+              page: tutorials/first-hour.md
+            - label: Build and flash
+              page: how-to/build-and-flash.md
+        - name: Contributors
+          description: Build the firmware, understand the design, and add a feature.
+          links:
+            - label: Build and flash
+              page: how-to/build-and-flash.md
+            - label: Architecture
+              page: explanation/architecture.md
+
+nav:
+  - Overview: README.md
+  - Tutorials:
+      - tutorials/first-hour.md
+  - How-to guides:
+      - how-to/build-and-flash.md
+  - Reference:
+      - reference/configuration.md
+  - Explanation:
+      - explanation/architecture.md

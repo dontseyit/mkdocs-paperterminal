@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mkdocs-paperterminal"
+version = "0.1.0"
+description = "A text-led, responsive MkDocs theme for maker projects."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["mkdocs>=1.6,<2"]
+
+[project.entry-points."mkdocs.themes"]
+paperterminal = "mkdocs_paperterminal"
+
+[project.entry-points."mkdocs.plugins"]
+paperterminal = "mkdocs_paperterminal.plugin:PaperTerminalPlugin"
+
+[tool.setuptools]
+packages = ["mkdocs_paperterminal"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+mkdocs_paperterminal = ["mkdocs_theme.yml", "*.html", "assets/*.css", "assets/*.js"]
