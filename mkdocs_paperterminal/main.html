@@ -50,6 +50,14 @@
     {% endfor %}
     </ul>
   {% endmacro %}
+  {# MkDocs escapes a heading's title before it reaches the template. #}
+  {% macro toc_items(items) %}
+    <ul>
+    {% for item in items %}
+      <li><a href="{{ item.url }}">{{ item.title }}</a>{% if item.children %}{{ toc_items(item.children) }}{% endif %}</li>
+    {% endfor %}
+    </ul>
+  {% endmacro %}
 
   <dialog id="site-nav" class="site-nav" open aria-label="Documentation navigation">
     <div class="nav-head">
@@ -90,10 +98,13 @@
       {% elif page %}
         <div class="page-grid">
           <article class="doc-content">{{ page.content }}</article>
-          {% if page.toc %}
+          {# A lone first-level heading is the page title, so the list starts below it. #}
+          {% set headings = page.toc|list %}
+          {% set headings = headings[0].children if headings|length == 1 else headings %}
+          {% if headings %}
             <aside class="page-toc" aria-label="On this page">
               <p>ON THIS PAGE</p>
-              {{ page.toc }}
+              {{ toc_items(headings) }}
             </aside>
           {% endif %}
         </div>

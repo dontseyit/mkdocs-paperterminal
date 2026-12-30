@@ -84,6 +84,21 @@ class ExampleBuildTests(unittest.TestCase):
                     if relative:
                         self.assertTrue(target.resolve().is_file(), (html_file, url))
 
+    def test_on_this_page_links_the_headings_below_the_title(self):
+        with tempfile.TemporaryDirectory(prefix="paperterminal-toc-") as output:
+            self.build(ROOT / "example" / "mkdocs.yml", output)
+            page = (Path(output) / "how-to" / "build-and-flash.html").read_text()
+            toc = page.split('<aside class="page-toc"', 1)[1].split("</aside>", 1)[0]
+            self.assertIn('<a href="#build-the-firmware">Build the firmware</a>', toc)
+            self.assertIn('<a href="#flash-the-device">Flash the device</a>', toc)
+            self.assertNotIn("#build-and-flash", toc)
+
+    def test_page_with_only_a_title_has_no_on_this_page_list(self):
+        with tempfile.TemporaryDirectory(prefix="paperterminal-toc-") as output:
+            self.build(ROOT / "example" / "mkdocs.yml", output)
+            page = (Path(output) / "reference" / "configuration.html").read_text()
+            self.assertNotIn('class="page-toc"', page)
+
     def test_homepage_paths_follow_directory_url_setting(self):
         with tempfile.TemporaryDirectory(prefix="paperterminal-pretty-") as temp:
             temp_path = Path(temp)
