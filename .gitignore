@@ -5,3 +5,5 @@ build/
 dist/
 *.egg-info/
 site/
+.DS_Store
+.venv/
